@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, } from '@angular/core';
+import { TaskCard } from '../task-card/task-card';
 
 interface ITask {
 "id": string; // "1", "2", "3"...
@@ -11,35 +12,50 @@ interface ITask {
 
 @Component({
   selector: 'app-task-card-list',
-  imports: [],
+  imports: [TaskCard],
   templateUrl: './task-card-list.html',
   styleUrl: './task-card-list.scss',
 })
 export class TaskCardList {
 
-  newTask: ITask = {
-    id: '',
-    title: '',
-    projectName: '',
-    assignedTo: '',
-    status: '',
-    dueDate: ''
-  };
-  tasks: ITask[] = [];
+  TaskTitle : string = '';
+  tasks: ITask[] = [
+    {
+      id: '1',
+      title: 'Napraviti bazu podataka',
+      projectName: 'Projekt A',
+      assignedTo: 'user_1',
+      status: 'To Do',
+      dueDate: '15.5.2026'
+    },
+    {
+      id: '2',
+      title: 'Napisati FastAPI backend',
+      projectName: 'Projekt B',
+      assignedTo: 'user_2',
+      status: 'In Progress',
+      dueDate: '20.5.2026'
+    },
+    {
+      id: '3',
+      title: 'Dizajnirati frontend',
+      projectName: 'Projekt C',
+      assignedTo: 'user_3',
+      status: 'Done',
+      dueDate: '25.5.2026'
+    }
+  ];
 
   addTask() {
     this.tasks.push({
-      ...this.newTask,
-      id: this.newTask.id + 1
-    });
-    this.newTask = {
-      id: '',
-      title: '',
+      id: (this.tasks.length + 1).toString(),
+      title: this.TaskTitle,
       projectName: '',
       assignedTo: '',
       status: 'To Do',
       dueDate: ''
-    };
+    });
+    this.TaskTitle = '';
   }
 }
 
