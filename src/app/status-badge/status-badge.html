@@ -1,0 +1,8 @@
+<span [style.background-color]="badgeColor">
+    {{ status }}
+</span>
+<select (change)="changeStatus($event.target.value)">
+    <option *ngFor="let option of statusOptions" [value]="option">
+        {{ option }}
+    </option>
+</select>
