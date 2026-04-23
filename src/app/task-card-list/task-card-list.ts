@@ -1,5 +1,7 @@
-import { Component, } from '@angular/core';
+import { Component } from '@angular/core';
 import { TaskCard } from '../task-card/task-card';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 
 interface ITask {
 "id": string; // "1", "2", "3"...
@@ -12,7 +14,7 @@ interface ITask {
 
 @Component({
   selector: 'app-task-card-list',
-  imports: [TaskCard],
+  imports: [TaskCard, CommonModule, FormsModule],
   templateUrl: './task-card-list.html',
   styleUrl: './task-card-list.scss',
 })
