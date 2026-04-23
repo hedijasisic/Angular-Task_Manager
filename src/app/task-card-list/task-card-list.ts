@@ -16,26 +16,30 @@ interface ITask {
   styleUrl: './task-card-list.scss',
 })
 export class TaskCardList {
+
   newTask: ITask = {
-    id: number = 0,
+    id: '',
     title: '',
     projectName: '',
     assignedTo: '',
-    status: string[] = ['To Do', 'In Progress', 'Done'],
+    status: '',
     dueDate: ''
   };
+  tasks: ITask[] = [];
 
   addTask() {
-    this.newTask.push {
-      id: this.newTask.id+1;
-      title: this.newTask.title;
-      projectName: this.newTask.projectName;
-      assignedTo: this.newTask.assignedTo;
-      status: this.newTask.status;
-      dueDate: this.newTask.dueDate;
-    }
-  }
-  selectStatus(event: Event) {
-    this.newTask.status = (event.target as HTMLSelectElement).value;
+    this.tasks.push({
+      ...this.newTask,
+      id: this.newTask.id + 1
+    });
+    this.newTask = {
+      id: '',
+      title: '',
+      projectName: '',
+      assignedTo: '',
+      status: 'To Do',
+      dueDate: ''
+    };
   }
 }
+
