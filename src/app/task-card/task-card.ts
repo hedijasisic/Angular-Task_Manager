@@ -7,10 +7,10 @@ import { StatusBadge } from '../status-badge/status-badge';
   styleUrl: './task-card.scss',
 })
 export class TaskCard {
-  @Input() taskName: string;
-  @Input() projectName: string;
-  @Input() dueDate: string;
-  @Input() statusRightNow: string;
+  @Input() taskName: string = '';
+  @Input() projectName: string = '';
+  @Input() dueDate: string = '';
+  @Input() statusRightNow: string = '';
 
   @Output() statusChange: EventEmitter<string> = new EventEmitter<string>();
 
