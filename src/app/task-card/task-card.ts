@@ -1,20 +1,22 @@
-import { Component } from '@angular/core';
-
+import { Component, Input, Output, EventEmitter} from '@angular/core';
+import { StatusBadge } from '../status-badge/status-badge';
 @Component({
   selector: 'app-task-card',
-  imports: [],
+  imports: [StatusBadge],
   templateUrl: './task-card.html',
   styleUrl: './task-card.scss',
 })
 export class TaskCard {
-  taskName: string;
-  projectName: string;
-  dueDate: Date
-  statusRightNow: string;
+  @Input() taskName: string;
+  @Input() projectName: string;
+  @Input() dueDate: Date;
+  @Input() statusRightNow: string;
 
-  selectBoxForStatus: string[] = ['To Do', 'In Progress', 'Done'];
+  @Output() statusChange: EventEmitter<string> = new EventEmitter<string>();
 
-  statusChanged(event: Event) {
-    this.statusRightNow= (event.target as HTMLSelectElement).value;
+
+  statusChanged(newStatus: string) {
+    this.statusRightNow = newStatus;
+    this.statusChange.emit(newStatus);
   }
 }
