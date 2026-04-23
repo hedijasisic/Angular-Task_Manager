@@ -9,7 +9,7 @@ import { StatusBadge } from '../status-badge/status-badge';
 export class TaskCard {
   @Input() taskName: string;
   @Input() projectName: string;
-  @Input() dueDate: Date;
+  @Input() dueDate: string;
   @Input() statusRightNow: string;
 
   @Output() statusChange: EventEmitter<string> = new EventEmitter<string>();
