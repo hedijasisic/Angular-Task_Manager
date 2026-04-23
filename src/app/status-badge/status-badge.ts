@@ -7,4 +7,24 @@ import { CommonModule } from '@angular/forms';
   templateUrl: './status-badge.html',
   styleUrl: './status-badge.scss',
 })
-export class StatusBadge {}
+export class StatusBadge {
+  @Input() status: string;
+  @Output() statusChange: EventEmitter<string> = new EventEmitter<string>();
+
+  status = ['To Do', 'In Progress', 'Done'];
+
+  changeStatus(newStatus: string) {
+    this.status = newStatus;
+    this.statusChange.emit(newStatus);
+  }
+  get badgeClass(): string {
+    if (this.status === 'To Do') {
+      return 'grey';
+    } else if (this.status === 'In Progress') {
+      return 'blue';
+    } else if (this.status === 'Done') {
+      return 'green';
+    }
+    return '';
+  }
+}
