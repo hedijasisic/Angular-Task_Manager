@@ -1,5 +1,5 @@
 import { Component, EventEmitter,Input, Output } from '@angular/core';
-import { CommonModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-status-badge',
@@ -8,10 +8,10 @@ import { CommonModule } from '@angular/forms';
   styleUrl: './status-badge.scss',
 })
 export class StatusBadge {
-  @Input() status: string;
+  @Input() status: string = '';
   @Output() statusChange: EventEmitter<string> = new EventEmitter<string>();
 
-  status = ['To Do', 'In Progress', 'Done'];
+  statusOptions = ['To Do', 'In Progress', 'Done'];
 
   changeStatus(newStatus: string) {
     this.status = newStatus;
