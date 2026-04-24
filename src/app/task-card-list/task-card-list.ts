@@ -20,7 +20,8 @@ interface ITask {
 })
 export class TaskCardList {
 
-  TaskTitle : string = '';
+  FilterTitle : string = '';
+  FilterStatus : string = '';
   tasks: ITask[] = [
     {
       id: '1',
@@ -48,16 +49,18 @@ export class TaskCardList {
     }
   ];
 
-  addTask() {
-    this.tasks.push({
-      id: (this.tasks.length + 1).toString(),
-      title: this.TaskTitle,
-      projectName: '',
-      assignedTo: '',
-      status: 'To Do',
-      dueDate: ''
+  get filteredTasks(): ITask[] {
+    return this.tasks.filter ( task => {
+      let matchedTitle: boolean;
+      let matchedStatus: boolean;
+
+      matchedTitle = task.title.toLowerCase().includes(this.FilterTitle.toLowerCase());
+      if (this.FilterStatus) {
+        matchedStatus = task.status === this.FilterStatus;
+      } else {
+        matchedStatus = true;
+      }
+      return matchedTitle && matchedStatus;
     });
-    this.TaskTitle = '';
   }
 }
-
