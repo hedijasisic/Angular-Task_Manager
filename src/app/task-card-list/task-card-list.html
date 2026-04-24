@@ -1,0 +1,20 @@
+<h1>Task Card List</h1>
+
+  <input placeholder="Filtriraj po nazivu" [(ngModel)]="FilterTitle" />
+  <select [(ngModel)]="FilterStatus">
+    <option value="">Svi statusi</option>
+    <option>To Do</option>
+    <option>In Progress</option>
+    <option>Done</option>
+  </select>
+
+
+<app-task-card
+  *ngFor="let task of filteredTasks"
+  [taskId]="task.id"
+  [taskTitle]="task.title"
+  [projectName]="task.projectName"
+  [dueDate]="task.dueDate"
+  [statusRightNow]="task.status"
+  (statusChange)="onStatusChange(task.id, $event)">
+</app-task-card>
