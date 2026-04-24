@@ -16,5 +16,5 @@
   [projectName]="task.projectName"
   [dueDate]="task.dueDate"
   [statusRightNow]="task.status"
-  (statusChange)="onStatusChange(task.id, $event)">
+  (statusChange)="StatusChanged(task.id, $event)">
 </app-task-card>
