@@ -1,0 +1,9 @@
+<div>
+    <p> {{ taskTitle}} </p>
+    <p> {{ projectName }} </p>
+    <p> {{ dueDate }}</p>
+
+    <app-status-badge [status]="statusRightNow"
+    (statusChange)="statusChanged($event)">
+    </app-status-badge>
+</div>
