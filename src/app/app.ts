@@ -1,12 +1,11 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RandomQuoteGeneratorComponent } from './random-quote-generator/random-quote-generator';
+import { TaskCardList } from './task-card-list/task-card-list';
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [FormsModule, RandomQuoteGeneratorComponent, TaskCardList],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
-export class App {
-  protected readonly title = signal('Random-Quote-Generator');
-}
+export class AppComponent {}
