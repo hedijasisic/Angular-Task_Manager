@@ -63,4 +63,12 @@ export class TaskCardList {
       return matchedTitle && matchedStatus;
     });
   }
+
+  StatusChanged(taskId: string, newStatus: string) {
+    const task = this.tasks.find(t => t.id === taskId);
+    if (task) {
+      task.status = newStatus;
+    }
+  }
+
 }
