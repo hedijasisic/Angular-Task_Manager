@@ -2,9 +2,10 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RandomQuoteGeneratorComponent } from './random-quote-generator/random-quote-generator';
 import { TaskCardList } from './task-card-list/task-card-list';
+import { UserTable } from "./user-table/user-table";
 @Component({
   selector: 'app-root',
-  imports: [FormsModule, RandomQuoteGeneratorComponent, TaskCardList],
+  imports: [FormsModule, RandomQuoteGeneratorComponent, TaskCardList, UserTable],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
