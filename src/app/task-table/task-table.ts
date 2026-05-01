@@ -17,6 +17,12 @@ interface ITask {
   styleUrl: './task-table.scss',
 })
 export class TaskTable {
+  Users = [
+    {id: '1', name: 'Hedija', email: 'hedija@gmail.com', role: 'Admin', password: 'hedija123'},
+    {id: '2', name: 'Merima', email: 'merima@gmail.com', role: 'Regular', password: 'merima123'},
+    {id: '3', name: 'Faris', email: 'faris@gmail.com', role: 'Regular', password: 'faris123'},
+    {id: '4', name: 'Lejana', email: 'lejana@gmail.com', role: 'Regular', password: 'lejana123'},
+  ]
   Tasks = [
     {id: '1', title: 'Design homepage', projectName: 'Website Redesign', assignedTo: '2', status: 'To Do', dueDate: '2026-06-15'},
     {id: '2', title: 'Implement login', projectName: 'Mobile App', assignedTo: '3', status: 'In Progress', dueDate: '2026-07-01'},
