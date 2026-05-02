@@ -1,9 +1,15 @@
-<div>
-    <p> {{ taskTitle}} </p>
-    <p> {{ projectName }} </p>
-    <p> {{ dueDate }}</p>
-
-    <app-status-badge [status]="statusRightNow"
-    (statusChange)="statusChanged($event)">
+<div class="card h-100 shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title">{{ taskTitle }}</h5>
+    <p class="card-text text-muted mb-1">
+      <small><strong>Project:</strong> {{ projectName }}</small>
+    </p>
+    <p class="card-text text-muted mb-2">
+      <small><strong>Due:</strong> {{ dueDate }}</small>
+    </p>
+    <app-status-badge
+      [status]="statusRightNow"
+      (statusChange)="statusChanged($event)">
     </app-status-badge>
+  </div>
 </div>
