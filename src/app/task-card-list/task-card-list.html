@@ -1,20 +1,28 @@
-<h1>Task Card List</h1>
-
-  <input placeholder="Filtriraj po nazivu" [(ngModel)]="FilterTitle" />
-  <select [(ngModel)]="FilterStatus">
-    <option value="">Svi statusi</option>
-    <option>To Do</option>
-    <option>In Progress</option>
-    <option>Done</option>
-  </select>
-
-
-<app-task-card
-  *ngFor="let task of filteredTasks"
-  [taskId]="task.id"
-  [taskTitle]="task.title"
-  [projectName]="task.projectName"
-  [dueDate]="task.dueDate"
-  [statusRightNow]="task.status"
-  (statusChange)="StatusChanged(task.id, $event)">
-</app-task-card>
+<div class="container mt-4">
+  <h1 class="mb-3">Task Card List</h1>
+  <div class="row g-2 mb-4">
+    <div class="col-md-6">
+      <input class="form-control" placeholder="Filtriraj po nazivu" [(ngModel)]="FilterTitle" />
+    </div>
+    <div class="col-md-4">
+      <select class="form-select" [(ngModel)]="FilterStatus">
+        <option value="">Svi statusi</option>
+        <option>To Do</option>
+        <option>In Progress</option>
+        <option>Done</option>
+      </select>
+    </div>
+  </div>
+  <div class="row g-3">
+    <div class="col-md-4" *ngFor="let task of filteredTasks">
+      <app-task-card
+        [taskId]="task.id"
+        [taskTitle]="task.title"
+        [projectName]="task.projectName"
+        [dueDate]="task.dueDate"
+        [statusRightNow]="task.status"
+        (statusChange)="StatusChanged(task.id, $event)">
+      </app-task-card>
+    </div>
+  </div>
+</div>
