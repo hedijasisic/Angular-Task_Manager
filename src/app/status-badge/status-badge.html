@@ -1,8 +1,12 @@
-<span [style.background-color]="badgeClass">
+<div class="d-flex align-items-center gap-2 flex-wrap">
+  <span class="badge rounded-pill px-3 py-2" [style.background-color]="badgeClass">
     {{ status }}
-</span>
-<select (ngModelChange)="changeStatus($event)" [(ngModel)]="status">
+  </span>
+  <select class="form-select form-select-sm w-auto"
+          (ngModelChange)="changeStatus($event)"
+          [(ngModel)]="status">
     <option *ngFor="let option of statusOptions" [value]="option">
-        {{ option }}
+      {{ option }}
     </option>
-</select>
+  </select>
+</div>
