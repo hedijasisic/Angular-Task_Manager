@@ -1,0 +1,24 @@
+<h1> Task Table </h1>
+<button> Add new task.. </button>
+
+<table>
+    <tr> 
+        <th> Task Title</th>
+        <th> Project Name </th>
+        <th> Assigned To </th>
+        <th> Status </th>
+        <th> Due Date </th>
+        <th> Actions </th>
+    </tr>
+    <tr *ngFor= "let task of Tasks">
+        <td> {{task.title}}</td>
+        <td> {{task.projectName}} </td>
+        <td> {{task.assignedTo.name}} </td>
+        <td> 
+          <app-status-badge [status]="task.status" (statusChange)="StatusChanged(task.id, $event)"></app-status-badge>
+        </td>
+        <td> {{task.dueDate}} </td>
+        <td> <button> Delete </button>
+            <button> Edit </button>
+        </td>
+</table>
