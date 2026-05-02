@@ -1,0 +1,55 @@
+<div class="container mt-4" style="max-width: 600px;">
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <div class="d-flex gap-3 mb-3 flex-wrap">
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="category" value="funny"
+                 (change)="categoryChanged('funny')" id="funny">
+          <label class="form-check-label" for="funny">Funny</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="category" value="love"
+                 (change)="categoryChanged('love')" id="love">
+          <label class="form-check-label" for="love">Love</label>
+        </div>
+        <div class="form-check">
+          <input class="form-check-input" type="radio" name="category" value="Inspiration"
+                 (change)="categoryChanged('Inspiration')" id="inspiration">
+          <label class="form-check-label" for="inspiration">Inspiration</label>
+        </div>
+      </div>
+
+      <button class="btn btn-primary mb-3" (click)="generateQuote()">Generate Quote</button>
+
+      <div *ngIf="currentQuote" class="alert alert-secondary">
+        <p class="mb-1 fst-italic">"{{ currentQuote.text }}"</p>
+        <p class="mb-2 text-muted">— {{ currentQuote.author }}</p>
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" [(ngModel)]="currentQuote.isFavorite" id="fav">
+          <label class="form-check-label" for="fav">Favorites</label>
+        </div>
+      </div>
+
+      <button class="btn btn-outline-secondary mb-3" (click)="showFavorites = !showFavorites">
+        Show Favorites
+      </button>
+
+      <div *ngIf="showFavorites" class="list-group">
+        <div class="list-group-item d-flex justify-content-between">
+          <span>Funny favorites</span>
+          <span class="badge bg-primary rounded-pill">{{ getFavoriteCount('funny') }}</span>
+        </div>
+        <div class="list-group-item d-flex justify-content-between">
+          <span>Love favorites</span>
+          <span class="badge bg-danger rounded-pill">{{ getFavoriteCount('love') }}</span>
+        </div>
+        <div class="list-group-item d-flex justify-content-between">
+          <span>Inspiration favorites</span>
+          <span class="badge bg-success rounded-pill">{{ getFavoriteCount('Inspiration') }}</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
