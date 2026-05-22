@@ -32,7 +32,7 @@ export class TaskCardList implements OnInit {
   }
 
   onStatusChange(taskId: string, newStatus: string) {
-    this.taskService.updateTaskStatus(taskId, newStatus);
+    this.taskService.updateTask(taskId, { status: newStatus });
   }
 
 }
