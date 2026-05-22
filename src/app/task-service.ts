@@ -15,8 +15,12 @@ export class TaskService {
     });
   }
 
-  updateTask(taskId: string, updatedTask: ITask): void {
-    this.taskApiService.updateTask(taskId, updatedTask).subscribe((updated) => {
+  updateTask(taskId: string, updatedTask: Partial<ITask>): void {
+    const currentTask = this.tasks().find((task) => task.id === taskId);
+    if (!currentTask) return;
+
+    const taskToUpdate = { ...currentTask, ...updatedTask };
+    this.taskApiService.updateTask(taskId, taskToUpdate).subscribe((updated) => {
       this.tasks.update((tasks) =>
         tasks.map((task) => (task.id === taskId ? updated : task))
       );
