@@ -1,14 +1,14 @@
 <div class="card h-100 shadow-sm">
   <div class="card-body">
-    <h5 class="card-title">{{ taskTitle }}</h5>
+    <h5 class="card-title">{{ task.title }}</h5>
     <p class="card-text text-muted mb-1">
-      <small><strong>Project:</strong> {{ projectName }}</small>
+      <small><strong>Project:</strong> {{ task.projectName }}</small>
     </p>
     <p class="card-text text-muted mb-2">
-      <small><strong>Due:</strong> {{ dueDate }}</small>
+      <small><strong>Due:</strong> {{ task.dueDate }}</small>
     </p>
     <app-status-badge
-      [status]="statusRightNow"
+      [status]="task.status"
       (statusChange)="statusChanged($event)">
     </app-status-badge>
   </div>
