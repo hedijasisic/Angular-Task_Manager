@@ -12,13 +12,13 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let user of Users">
+      <tr *ngFor="let user of userService.users()">
         <td>{{user.name}}</td>
         <td>{{user.email}}</td>
         <td>{{user.role}}</td>
         <td>{{user.password}}</td>
         <td>
-          <button class="btn btn-danger btn-sm me-1">Delete</button>
+          <button class="btn btn-danger btn-sm me-1" (click)="onDeleteUser(user.id)">Delete</button>
           <button class="btn btn-warning btn-sm">Edit</button>
         </td>
       </tr>
