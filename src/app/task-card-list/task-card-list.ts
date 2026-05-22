@@ -32,11 +32,7 @@ export class TaskCardList implements OnInit {
   }
 
   onStatusChange(taskId: string, newStatus: string) {
-    const task = this.taskService.tasks().find(t => t.id === taskId);
-    if (task) {
-      const updatedTask = { ...task, status: newStatus };
-      this.taskService.updateTask(taskId, updatedTask);
-    }
+    this.taskService.updateTaskStatus(taskId, newStatus);
   }
 
 }
