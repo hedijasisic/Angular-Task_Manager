@@ -13,16 +13,16 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let task of Tasks">
+      <tr *ngFor="let task of taskService.tasks()">
         <td>{{task.title}}</td>
         <td>{{task.projectName}}</td>
-        <td>{{task.assignedTo.name}}</td>
+        <td>{{task.assignedTo}}</td>
         <td>
-          <app-status-badge [status]="task.status" (statusChange)="StatusChanged(task.id, $event)"></app-status-badge>
+          <app-status-badge [status]="task.status" ></app-status-badge>
         </td>
         <td>{{task.dueDate}}</td>
         <td>
-          <button class="btn btn-danger btn-sm me-1">Delete</button>
+          <button class="btn btn-danger btn-sm me-1" (click)="onDeleteTask(task.id)">Delete</button>
           <button class="btn btn-warning btn-sm">Edit</button>
         </td>
       </tr>
