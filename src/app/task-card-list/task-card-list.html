@@ -15,14 +15,8 @@
   </div>
   <div class="row g-3">
     <div class="col-md-4" *ngFor="let task of filteredTasks">
-      <app-task-card
-        [taskId]="task.id"
-        [taskTitle]="task.title"
-        [projectName]="task.projectName"
-        [dueDate]="task.dueDate"
-        [statusRightNow]="task.status"
-        (statusChange)="StatusChanged(task.id, $event)">
-      </app-task-card>
+      <app-task-card [task]="task" (statusChange)="onStatusChange(task.id, $event)"
+       ></app-task-card>
     </div>
   </div>
 </div>
