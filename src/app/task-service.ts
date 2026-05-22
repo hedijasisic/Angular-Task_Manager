@@ -14,11 +14,6 @@ export class TaskService {
       this.tasks.set(data);
     });
   }
-  createTask(task: ITask): void {
-    this.taskApiService.createTask(task).subscribe((newTask) => {
-      this.tasks.update((tasks) => [...tasks, newTask]);
-    });
-  }
 
   updateTask(taskId: string, updatedTask: ITask): void {
     this.taskApiService.updateTask(taskId, updatedTask).subscribe((updated) => {
