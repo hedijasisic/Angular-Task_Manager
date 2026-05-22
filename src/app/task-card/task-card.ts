@@ -1,5 +1,6 @@
 import { Component, Input, Output, EventEmitter} from '@angular/core';
 import { StatusBadge } from '../status-badge/status-badge';
+import { ITask } from '../task.interface';
 @Component({
   selector: 'app-task-card',
   imports: [StatusBadge],
@@ -7,17 +8,13 @@ import { StatusBadge } from '../status-badge/status-badge';
   styleUrl: './task-card.scss',
 })
 export class TaskCard {
-  @Input() taskId: string = '';
-  @Input() taskTitle: string = '';
-  @Input() projectName: string = '';
-  @Input() dueDate: string = '';
-  @Input() statusRightNow: string = '';
+  @Input() task! : ITask;
 
   @Output() statusChange: EventEmitter<string> = new EventEmitter<string>();
 
 
   statusChanged(newStatus: string) {
-    this.statusRightNow = newStatus;
+    this.task.status = newStatus;
     this.statusChange.emit(newStatus);
   }
 }
