@@ -14,7 +14,12 @@ export class TaskService {
       this.tasks.set(data);
     });
   }
-
+  createTask(task: Partial<ITask>, onSuccess?: () => void): void {
+    this.taskApiService.createTask(task as ITask).subscribe((created) => {
+      this.tasks.update((tasks) => [...tasks, created]);
+      onSuccess?.();
+    });
+  }
   updateTask(taskId: string, updatedTask: Partial<ITask>): void {
     const currentTask = this.tasks().find((task) => task.id === taskId);
     if (!currentTask) return;
@@ -32,10 +37,4 @@ export class TaskService {
     });
   }
 
-  createTask(task: Partial<ITask>, onSuccess?: () => void): void {
-    this.taskApiService.createTask(task as ITask).subscribe((created) => {
-      this.tasks.update((tasks) => [...tasks, created]);
-      onSuccess?.();
-    });
-  }
 }
