@@ -1,8 +1,8 @@
 <div class="container mt-4" style="max-width: 600px;">
-  <h2 class="mb-4">Dodaj novog korisnika</h2>
+  <h2 class="mb-4">Add New User</h2>
 
   @if (submitSuccess) {
-    <div class="alert alert-success">Korisnik je uspješno dodan!</div>
+    <div class="alert alert-success">User added successfully!</div>
   }
 
   <form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)" novalidate>
@@ -21,7 +21,7 @@
       />
       @if (nameModel.invalid && nameModel.touched) {
         <div class="invalid-feedback d-block">
-          <span>Name je obavezno polje.</span>
+          <span>Name is a required field.</span>
         </div>
       }
     </div>
@@ -42,10 +42,10 @@
       @if (emailModel.invalid && emailModel.touched) {
         <div class="invalid-feedback d-block">
           @if (emailModel.errors?.['required']) {
-            <span>Email je obavezno polje.</span>
+            <span>Email is a required field.</span>
           }
           @if (emailModel.errors?.['email']) {
-            <span>Email nije u ispravnom formatu.</span>
+            <span>Email is not in a valid format.</span>
           }
         </div>
       }
@@ -67,10 +67,10 @@
       @if (passwordModel.invalid && passwordModel.touched) {
         <div class="invalid-feedback d-block">
           @if (passwordModel.errors?.['required']) {
-            <span>Password je obavezno polje.</span>
+            <span>Password is a required field.</span>
           }
           @if (passwordModel.errors?.['minlength']) {
-            <span>Password mora imati minimalno 6 karaktera.</span>
+            <span>Password must be at least 6 characters long.</span>
           }
         </div>
       }
@@ -94,11 +94,11 @@
       </select>
       @if (roleModel.invalid && roleModel.touched) {
         <div class="invalid-feedback d-block">
-          <span>Role je obavezno polje.</span>
+          <span>Role is a required field.</span>
         </div>
       }
     </div>
 
-    <button type="submit" class="btn btn-primary">Dodaj korisnika</button>
+    <button type="submit" class="btn btn-primary">Add User</button>
   </form>
 </div>

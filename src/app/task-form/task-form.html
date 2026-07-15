@@ -1,8 +1,8 @@
 <div class="container mt-4" style="max-width: 600px;">
-  <h2 class="mb-4">Dodaj novi task</h2>
+  <h2 class="mb-4">Add New Task</h2>
 
   @if (submitSuccess) {
-    <div class="alert alert-success">Task je uspješno dodan!</div>
+    <div class="alert alert-success">Task is successfully added!</div>
   }
 
   <form #taskForm="ngForm" (ngSubmit)="onSubmit(taskForm)" novalidate>
@@ -23,10 +23,10 @@
       @if (titleModel.invalid && titleModel.touched) {
         <div class="invalid-feedback d-block">
           @if (titleModel.errors?.['required']) {
-            <span>Title je obavezno polje.</span>
+            <span>Title is a required field.</span>
           }
           @if (titleModel.errors?.['minlength']) {
-            <span>Title mora imati minimalno 3 karaktera.</span>
+            <span>Title must be at least 3 characters long.</span>
           }
         </div>
       }
@@ -46,7 +46,7 @@
       />
       @if (projectNameModel.invalid && projectNameModel.touched) {
         <div class="invalid-feedback d-block">
-          <span>Project name je obavezno polje.</span>
+          <span>Project name is a required field.</span>
         </div>
       }
     </div>
@@ -62,14 +62,14 @@
         #assignedToModel="ngModel"
         required
       >
-        <option value="" disabled selected>Odaberi korisnika</option>
+        <option value="" disabled selected>Choose a user</option>
         @for (user of userService.users(); track user.id) {
           <option [value]="user.id">{{ user.name }}</option>
         }
       </select>
       @if (assignedToModel.invalid && assignedToModel.touched) {
         <div class="invalid-feedback d-block">
-          <span>Assigned to je obavezno polje.</span>
+          <span>Assigned to is a required field.</span>
         </div>
       }
     </div>
@@ -92,7 +92,7 @@
       </select>
       @if (statusModel.invalid && statusModel.touched) {
         <div class="invalid-feedback d-block">
-          <span>Status je obavezno polje.</span>
+          <span>Status is a required field.</span>
         </div>
       }
     </div>
@@ -113,15 +113,15 @@
       @if (dueDateModel.invalid && dueDateModel.touched) {
         <div class="invalid-feedback d-block">
           @if (dueDateModel.errors?.['required']) {
-            <span>Due date je obavezno polje.</span>
+            <span>Due date is a required field.</span>
           }
           @if (dueDateModel.errors?.['pastDate']) {
-            <span>Due date ne smije biti u prošlosti.</span>
+            <span>Due date cannot be in the past.</span>
           }
         </div>
       }
     </div>
 
-    <button type="submit" class="btn btn-primary">Dodaj task</button>
+    <button type="submit" class="btn btn-primary">Add Task</button>
   </form>
 </div>
