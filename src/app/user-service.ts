@@ -14,7 +14,13 @@ export class UserService {
       this.users.set(data);
     });
   }
-  
+  createUser(user: Partial<IUser>, onSuccess?: () => void): void {
+    this.userApiService.createUser(user as IUser).subscribe((created) => {
+      this.users.update((users) => [...users, created]);
+      onSuccess?.();
+    });
+  }
+
   deleteUser(userId: string): void {
     this.userApiService.deleteUser(userId).subscribe(() => {
       this.users.update((users) => users.filter((user) => user.id !== userId));
