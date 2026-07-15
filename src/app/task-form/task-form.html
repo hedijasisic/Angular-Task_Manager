@@ -1,0 +1,127 @@
+<div class="container mt-4" style="max-width: 600px;">
+  <h2 class="mb-4">Dodaj novi task</h2>
+
+  @if (submitSuccess) {
+    <div class="alert alert-success">Task je uspješno dodan!</div>
+  }
+
+  <form #taskForm="ngForm" (ngSubmit)="onSubmit(taskForm)" novalidate>
+
+    <div class="mb-3">
+      <label for="title" class="form-label">Title</label>
+      <input
+        type="text"
+        id="title"
+        name="title"
+        class="form-control"
+        [class.is-invalid]="titleModel.invalid && titleModel.touched"
+        [(ngModel)]="title"
+        #titleModel="ngModel"
+        required
+        minlength="3"
+      />
+      @if (titleModel.invalid && titleModel.touched) {
+        <div class="invalid-feedback d-block">
+          @if (titleModel.errors?.['required']) {
+            <span>Title je obavezno polje.</span>
+          }
+          @if (titleModel.errors?.['minlength']) {
+            <span>Title mora imati minimalno 3 karaktera.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="projectName" class="form-label">Project name</label>
+      <input
+        type="text"
+        id="projectName"
+        name="projectName"
+        class="form-control"
+        [class.is-invalid]="projectNameModel.invalid && projectNameModel.touched"
+        [(ngModel)]="projectName"
+        #projectNameModel="ngModel"
+        required
+      />
+      @if (projectNameModel.invalid && projectNameModel.touched) {
+        <div class="invalid-feedback d-block">
+          <span>Project name je obavezno polje.</span>
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="assignedTo" class="form-label">Assigned to</label>
+      <select
+        id="assignedTo"
+        name="assignedTo"
+        class="form-select"
+        [class.is-invalid]="assignedToModel.invalid && assignedToModel.touched"
+        [(ngModel)]="assignedTo"
+        #assignedToModel="ngModel"
+        required
+      >
+        <option value="" disabled selected>Odaberi korisnika</option>
+        @for (user of userService.users(); track user.id) {
+          <option [value]="user.id">{{ user.name }}</option>
+        }
+      </select>
+      @if (assignedToModel.invalid && assignedToModel.touched) {
+        <div class="invalid-feedback d-block">
+          <span>Assigned to je obavezno polje.</span>
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="status" class="form-label">Status</label>
+      <select
+        id="status"
+        name="status"
+        class="form-select"
+        [class.is-invalid]="statusModel.invalid && statusModel.touched"
+        [(ngModel)]="status"
+        #statusModel="ngModel"
+        required
+      >
+        <option value="" disabled selected>Odaberi status</option>
+        @for (option of statusOptions; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+      @if (statusModel.invalid && statusModel.touched) {
+        <div class="invalid-feedback d-block">
+          <span>Status je obavezno polje.</span>
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="dueDate" class="form-label">Due date</label>
+      <input
+        type="date"
+        id="dueDate"
+        name="dueDate"
+        class="form-control"
+        [class.is-invalid]="dueDateModel.invalid && dueDateModel.touched"
+        [(ngModel)]="dueDate"
+        #dueDateModel="ngModel"
+        required
+        appNotPastDate
+      />
+      @if (dueDateModel.invalid && dueDateModel.touched) {
+        <div class="invalid-feedback d-block">
+          @if (dueDateModel.errors?.['required']) {
+            <span>Due date je obavezno polje.</span>
+          }
+          @if (dueDateModel.errors?.['pastDate']) {
+            <span>Due date ne smije biti u prošlosti.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Dodaj task</button>
+  </form>
+</div>
