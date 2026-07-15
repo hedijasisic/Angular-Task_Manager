@@ -1,0 +1,108 @@
+<div class="container mt-4" style="max-width: 600px;">
+  <h2 class="mb-4">Dodaj novog korisnika</h2>
+
+  @if (submitSuccess) {
+    <div class="alert alert-success">Korisnik je uspješno dodan!</div>
+  }
+
+  <form #userForm="ngForm" (ngSubmit)="onSubmit(userForm)" novalidate>
+
+    <!-- Name -->
+    <div class="mb-3">
+      <label for="name" class="form-label">Name</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        class="form-control"
+        [class.is-invalid]="nameModel.invalid && nameModel.touched"
+        [(ngModel)]="name"
+        #nameModel="ngModel"
+        required
+      />
+      @if (nameModel.invalid && nameModel.touched) {
+        <div class="invalid-feedback d-block">
+          <span>Name je obavezno polje.</span>
+        </div>
+      }
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        class="form-control"
+        [class.is-invalid]="emailModel.invalid && emailModel.touched"
+        [(ngModel)]="email"
+        #emailModel="ngModel"
+        required
+        email
+      />
+      @if (emailModel.invalid && emailModel.touched) {
+        <div class="invalid-feedback d-block">
+          @if (emailModel.errors?.['required']) {
+            <span>Email je obavezno polje.</span>
+          }
+          @if (emailModel.errors?.['email']) {
+            <span>Email nije u ispravnom formatu.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        class="form-control"
+        [class.is-invalid]="passwordModel.invalid && passwordModel.touched"
+        [(ngModel)]="password"
+        #passwordModel="ngModel"
+        required
+        minlength="6"
+      />
+      @if (passwordModel.invalid && passwordModel.touched) {
+        <div class="invalid-feedback d-block">
+          @if (passwordModel.errors?.['required']) {
+            <span>Password je obavezno polje.</span>
+          }
+          @if (passwordModel.errors?.['minlength']) {
+            <span>Password mora imati minimalno 6 karaktera.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Role -->
+    <div class="mb-3">
+      <label for="role" class="form-label">Role</label>
+      <select
+        id="role"
+        name="role"
+        class="form-select"
+        [class.is-invalid]="roleModel.invalid && roleModel.touched"
+        [(ngModel)]="role"
+        #roleModel="ngModel"
+        required
+      >
+        <option value="" disabled selected>Odaberi rolu</option>
+        @for (option of roleOptions; track option) {
+          <option [value]="option">{{ option }}</option>
+        }
+      </select>
+      @if (roleModel.invalid && roleModel.touched) {
+        <div class="invalid-feedback d-block">
+          <span>Role je obavezno polje.</span>
+        </div>
+      }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Dodaj korisnika</button>
+  </form>
+</div>
