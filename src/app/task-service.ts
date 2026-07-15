@@ -31,4 +31,11 @@ export class TaskService {
       this.tasks.update((tasks) => tasks.filter((task) => task.id !== taskId));
     });
   }
+
+  createTask(task: Partial<ITask>, onSuccess?: () => void): void {
+    this.taskApiService.createTask(task as ITask).subscribe((created) => {
+      this.tasks.update((tasks) => [...tasks, created]);
+      onSuccess?.();
+    });
+  }
 }
