@@ -1,5 +1,5 @@
 <div class="container mt-4" style="max-width: 600px;">
-  <h2 class="mb-4">Add New User</h2>
+  <h2 class="mb-4">{{ isEditMode ? 'Edit User' : 'Add New User' }}</h2>
 
   @if (submitSuccess) {
     <div class="alert alert-success">User added successfully!</div>
@@ -99,6 +99,13 @@
       }
     </div>
 
-    <button type="submit" class="btn btn-primary">Add User</button>
-  </form>
+  <div class="d-flex gap-2">
+    <button type="submit" class="btn btn-primary">
+      {{ isEditMode ? 'Save Changes' : 'Add User' }}
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="onCancel()">
+      Cancel
+    </button>
+  </div>
+</form>
 </div>
