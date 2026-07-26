@@ -1,0 +1,64 @@
+<div class="container mt-5" style="max-width: 400px;">
+  <h2 class="mb-4">Log in</h2>
+
+  <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)" novalidate>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">Email</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        class="form-control"
+        [class.is-invalid]="emailModel.invalid && emailModel.touched"
+        [(ngModel)]="email"
+        #emailModel="ngModel"
+        required
+        email
+      />
+      @if (emailModel.invalid && emailModel.touched) {
+        <div class="invalid-feedback d-block">
+          @if (emailModel.errors?.['required']) {
+            <span>Email je obavezno polje.</span>
+          }
+          @if (emailModel.errors?.['email']) {
+            <span>Email nije u ispravnom formatu.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="mb-3">
+      <label for="password" class="form-label">Password</label>
+      <input
+        type="password"
+        id="password"
+        name="password"
+        class="form-control"
+        [class.is-invalid]="passwordModel.invalid && passwordModel.touched"
+        [(ngModel)]="password"
+        #passwordModel="ngModel"
+        required
+        minlength="6"
+      />
+      @if (passwordModel.invalid && passwordModel.touched) {
+        <div class="invalid-feedback d-block">
+          @if (passwordModel.errors?.['required']) {
+            <span>Password je obavezno polje.</span>
+          }
+          @if (passwordModel.errors?.['minlength']) {
+            <span>Password mora imati minimalno 6 karaktera.</span>
+          }
+        </div>
+      }
+    </div>
+
+    @if (loginError) {
+      <div class="alert alert-danger">{{ loginError }}</div>
+    }
+
+    <button type="submit" class="btn btn-primary w-100" [disabled]="isLoggingIn">
+      {{ isLoggingIn ? 'Logging in...' : 'Log in' }}
+    </button>
+  </form>
+</div>
