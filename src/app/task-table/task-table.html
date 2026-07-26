@@ -29,3 +29,11 @@
     </tbody>
   </table>
 </div>
+
+
+<app-confirm-dialog
+  [isOpen]="showConfirmDialog"
+  message="Are you sure you want to continue deleting this task?"
+  (confirmed)="onConfirmDelete()"
+  (cancelled)="onCancelDelete()"
+></app-confirm-dialog>
