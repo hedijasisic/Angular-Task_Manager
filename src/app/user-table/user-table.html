@@ -25,3 +25,10 @@
     </tbody>
   </table>
 </div>
+
+<app-confirm-dialog
+  [isOpen]="showConfirmDialog"
+  message="Are you sure you want to continue deleting this user?"
+  (confirmed)="onConfirmDelete()"
+  (cancelled)="onCancelDelete()"
+></app-confirm-dialog>
