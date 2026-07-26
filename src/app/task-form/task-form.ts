@@ -65,7 +65,7 @@ export class TaskForm implements OnInit {
     this.projectName = task.projectName;
     this.assignedTo = task.assignedTo;
     this.status = task.status;
-    this.dueDate = task.dueDate?.split('T')[0] ?? '';
+    this.dueDate = typeof task.dueDate === 'string' ? task.dueDate.split('T')[0] : '';
   }
 
   onSubmit(form: NgForm): void {
