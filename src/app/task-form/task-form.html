@@ -1,5 +1,5 @@
 <div class="container mt-4" style="max-width: 600px;">
-  <h2 class="mb-4">Add New Task</h2>
+  <h2 class="mb-4">{{ isEditMode ? 'Edit task' : 'Add New Task' }}</h2>
 
   @if (submitSuccess) {
     <div class="alert alert-success">Task is successfully added!</div>
@@ -122,6 +122,9 @@
       }
     </div>
 
-    <button type="submit" class="btn btn-primary">Add Task</button>
+    <button type="submit" class="btn btn-primary">
+        {{ isEditMode ? 'Save changes' : 'Add task' }}
+      </button>
+    <button type="button" class="btn btn-secondary" (click)="onCancel()">Cancel</button>
   </form>
 </div>

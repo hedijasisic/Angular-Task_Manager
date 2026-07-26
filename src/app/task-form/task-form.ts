@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { CommonModule, Location } from '@angular/common';
 import { FormsModule, NgForm } from '@angular/forms';
 import { TaskService } from '../task-service';
 import { UserService } from '../user-service';
 import { ITask } from '../task.interface';
 import { NotPastDateDirective } from '../not-past-date.directive';
-
+import { ActivatedRoute, Router } from '@angular/router';
 @Component({
   selector: 'app-task-form',
   standalone: true,
@@ -23,13 +23,49 @@ export class TaskForm implements OnInit {
   statusOptions = ['To Do', 'In Progress', 'Done'];
   submitSuccess = false;
 
+  isEditMode = false;
+  taskId: string | null = null;
+
   constructor(
     protected userService: UserService,
-    private taskService: TaskService
+    private taskService: TaskService,
+    private route: ActivatedRoute,
+    private router: Router,
+    private location: Location
   ) {}
 
   ngOnInit(): void {
     this.userService.loadUsers();
+
+    this.taskId = this.route.snapshot.paramMap.get('id');
+
+    if (this.taskId) {
+      this.isEditMode = true;
+
+      if (this.taskService.tasks().length === 0) {
+        this.taskService.loadTasks();
+      }
+
+      const existingTask = this.taskService.tasks().find((task) => task.id === this.taskId);
+
+      if (existingTask) {
+        this.fillForm(existingTask);
+      } else {
+        this.taskService.loadTasks();
+        setTimeout(() => {
+          const task = this.taskService.tasks().find((t) => t.id === this.taskId);
+          if (task) this.fillForm(task);
+        }, 500);
+      }
+    }
+  }
+
+  private fillForm(task: ITask): void {
+    this.title = task.title;
+    this.projectName = task.projectName;
+    this.assignedTo = task.assignedTo;
+    this.status = task.status;
+    this.dueDate = task.dueDate?.split('T')[0] ?? '';
   }
 
   onSubmit(form: NgForm): void {
@@ -38,17 +74,25 @@ export class TaskForm implements OnInit {
       return;
     }
 
-    const newTask: Partial<ITask> = {
+    const taskData: Partial<ITask> = {
       title: this.title,
       projectName: this.projectName,
       assignedTo: this.assignedTo,
       status: this.status,
       dueDate: this.dueDate,
     };
+if (this.isEditMode && this.taskId) {
+      this.taskService.updateTask(this.taskId, taskData);
+      this.router.navigate(['/admin/tasks']);
+    } else {
+      this.taskService.createTask(taskData, () => {
+        this.submitSuccess = true;
+        form.resetForm();
+      });
+    }
+  }
 
-    this.taskService.createTask(newTask, () => {
-      this.submitSuccess = true;
-      form.resetForm();
-    });
+  onCancel(): void {
+    this.location.back();
   }
 }
