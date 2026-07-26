@@ -11,15 +11,6 @@ import { adminGuard } from './guards/admin-guard';
 
 
 export const routes: Routes = [
-  { 
-    path: 'tasks/new', 
-    component: TaskForm 
-  },
-  { 
-    path: 'users/new', 
-    component: UserForm,
-    canActivate: [authGuard]
-  },
   {
     path: 'login',
     component: LoginForm
@@ -34,22 +25,40 @@ export const routes: Routes = [
     component: TaskCardList,
     canActivate: [authGuard]
   },
-  { path: 'users', 
-    component: UserTable, 
-    canActivate: [authGuard, adminGuard]
-  },
-  {
-    path: 'tasks/list',
-    component: TaskTable,
-    canActivate: [authGuard, adminGuard]
-  },
-  {
-    path: '',
-    redirectTo: '/dashboard',
-    pathMatch: 'full'
+  { path: 'admin',
+    canActivate: [authGuard, adminGuard],
+    children: [
+      {
+        path: '', redirectTo: 'users', pathMatch: 'full'
+      },
+      {
+        path: 'users',
+        component: UserTable
+      },
+      {
+        path: 'users/new',
+        component: UserForm
+      },
+      {
+        path: 'users/:id/edit',
+        component: UserForm
+      },
+      {
+        path: 'tasks',
+        component: TaskTable
+      },
+      {
+        path: 'tasks/new',
+        component: TaskForm
+      },
+      {
+        path: 'tasks/:id/edit',
+        component: TaskForm
+      }
+    ]
   },
   {
     path: '**',
-    redirectTo: '/dashboard'
-  }
+    redirectTo: 'dashboard'
+  },
 ];
