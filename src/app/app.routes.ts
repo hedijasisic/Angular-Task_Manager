@@ -8,7 +8,7 @@ import { UserTable } from './user-table/user-table';
 import { TaskTable } from './task-table/task-table';
 import { authGuard } from './guards/auth-guard';
 import { adminGuard } from './guards/admin-guard';
-
+import { AdminPanel } from './admin-panel/admin-panel';
 
 export const routes: Routes = [
   {
@@ -26,6 +26,7 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
   { path: 'admin',
+    component: AdminPanel,
     canActivate: [authGuard, adminGuard],
     children: [
       {
