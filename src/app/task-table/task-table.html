@@ -23,7 +23,7 @@
         <td>{{task.dueDate}}</td>
         <td>
           <button class="btn btn-danger btn-sm me-1" (click)="onDeleteTask(task.id)">Delete</button>
-          <button class="btn btn-warning btn-sm">Edit</button>
+          <button class="btn btn-warning btn-sm" [routerLink]="['/admin/tasks', task.id, 'edit']">Edit</button>
         </td>
       </tr>
     </tbody>
