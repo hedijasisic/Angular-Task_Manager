@@ -5,7 +5,7 @@
       <small><strong>Project:</strong> {{ task.projectName }}</small>
     </p>
     <p class="card-text text-muted mb-2">
-      <small><strong>Due:</strong> {{ task.dueDate }}</small>
+      <small><strong>Due:</strong> {{ task.dueDate | date:'dd.MM.yyyy' }}</small>
     </p>
     <app-status-badge
       [status]="task.status"

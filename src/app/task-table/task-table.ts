@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { StatusBadge } from '../status-badge/status-badge';
-import { CommonModule } from '@angular/common';
+import { CommonModule, DatePipe} from '@angular/common';
 import { TaskService } from '../task-service';
 import {RouterLink} from '@angular/router';
 import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
 
 @Component({
   selector: 'app-task-table',
-  imports: [StatusBadge, CommonModule, RouterLink, ConfirmDialog],
+  imports: [StatusBadge, CommonModule, DatePipe, RouterLink, ConfirmDialog],
   templateUrl: './task-table.html',
   styleUrl: './task-table.scss',
 })
