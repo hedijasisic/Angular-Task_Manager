@@ -1,1 +1,52 @@
-/* You can add global styles to this file, and also import other style files */
+@import "bootstrap/dist/css/bootstrap.min.css";
+
+:root {
+  --color-nav: #6C63A6;
+  --color-accent: #9C7FB8;
+  --color-accent-soft: #C58FBE;
+  --color-bg: #F3D9E6;
+  --color-surface: #FBEAF2;
+  --color-text: #4A3F63;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+}
+
+h1, h2, h3, h4, h5 {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.btn-primary {
+  background-color: var(--color-nav);
+  border-color: var(--color-nav);
+}
+.btn-primary:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.btn-warning {
+  background-color: var(--color-accent-soft);
+  border-color: var(--color-accent-soft);
+  color: white;
+}
+.btn-warning:hover {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: white;
+}
+
+.card {
+  background-color: var(--color-surface);
+  border: none;
+}
+
+.alert-success {
+  background-color: var(--color-surface);
+  border-color: var(--color-accent-soft);
+  color: var(--color-text);
+}

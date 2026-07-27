@@ -1,0 +1,56 @@
+.app-table {
+  background-color: #FBEAF2;
+  border-collapse: separate;
+  border-spacing: 0 8px;
+
+  thead th {
+    background-color: transparent;
+    border: none;
+    color: #4A3F63;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-bottom: 0.75rem;
+  }
+
+  tbody tr {
+    background-color: white;
+  }
+
+  td {
+    border: none;
+    padding: 1rem 0.75rem;
+    vertical-align: middle;
+  }
+
+  td:first-child {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+  }
+
+  td:last-child {
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+  }
+}
+
+.app-edit-btn {
+  background-color: #C58FBE;
+  color: white;
+  border: none;
+}
+.app-edit-btn:hover {
+  background-color: #9C7FB8;
+  color: white;
+}
+
+.app-delete-btn {
+  background-color: transparent;
+  border: 1px solid #C58FBE;
+  color: #6C63A6;
+}
+.app-delete-btn:hover {
+  background-color: #f8d7da;
+  border-color: #dc3545;
+  color: #dc3545;
+}
