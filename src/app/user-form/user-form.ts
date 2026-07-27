@@ -18,6 +18,8 @@ export class UserForm implements OnInit {
   password = '';
   role = '';
 
+  originalPassword = '';
+
   roleOptions = ['Admin', 'Regular user'];
   submitSuccess = false;
 
@@ -58,6 +60,7 @@ export class UserForm implements OnInit {
   private fillForm(user: IUser): void {
     this.name = user.name;
     this.email = user.email;
+    this.originalPassword = user.password;
     this.role = user.role;
   }
 
@@ -70,7 +73,7 @@ export class UserForm implements OnInit {
     const userData: Partial<IUser> = {
       name: this.name,
       email: this.email,
-      password: this.password,
+      password: this.isEditMode ? this.originalPassword : this.password,
       role: this.role,
     };
 
