@@ -1,3 +1,6 @@
+<div class="container mt-4">
+  <h1 class="mb-3">User Table</h1>
+  <button class="btn btn-primary mb-3" routerLink="/admin/users/new">Add new user..</button>
 <table class="table app-table">
     <thead>
       <tr>
@@ -21,7 +24,7 @@
       </tr>
     </tbody>
   </table>
-
+</div>
 <app-confirm-dialog
   [isOpen]="showConfirmDialog"
   message="Are you sure you want to continue deleting this user?"
