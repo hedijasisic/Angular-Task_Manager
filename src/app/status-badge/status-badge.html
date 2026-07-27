@@ -4,7 +4,8 @@
   </span>
   <select class="form-select form-select-sm w-auto"
           (ngModelChange)="changeStatus($event)"
-          [(ngModel)]="status">
+          [(ngModel)]="status"
+          [disabled]="disabled">
     <option *ngFor="let option of statusOptions" [value]="option">
       {{ option }}
     </option>

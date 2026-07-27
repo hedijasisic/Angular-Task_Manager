@@ -9,6 +9,7 @@
     </p>
     <app-status-badge
       [status]="task.status"
+      [disabled]="!isOwnTask"
       (statusChange)="statusChanged($event)">
     </app-status-badge>
   </div>

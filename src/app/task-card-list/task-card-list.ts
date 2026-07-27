@@ -26,8 +26,6 @@ export class TaskCardList implements OnInit {
   ngOnInit(): void {
     this.taskService.loadTasks();
   }
-
-
   get filteredTasks(): ITask[] {
     const currentUserId = this.authService.currentUser()?.id;
 
@@ -39,9 +37,13 @@ export class TaskCardList implements OnInit {
       return matchedTitle && matchedStatus && matchedUser;
     });
   }
-
   onStatusChange(taskId: string, newStatus: string) {
     this.taskService.updateTask(taskId, { status: newStatus });
+  }
+
+  isOwnTask(task: ITask): boolean {
+    const currentUserId = this.authService.currentUser()?.id;
+    return String(task.assignedTo) === String(currentUserId);
   }
 
 }

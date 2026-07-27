@@ -9,7 +9,7 @@ import { ITask } from '../task.interface';
 })
 export class TaskCard {
   @Input() task! : ITask;
-
+  @Input() isOwnTask : boolean = true;
   @Output() statusChange: EventEmitter<string> = new EventEmitter<string>();
 
 

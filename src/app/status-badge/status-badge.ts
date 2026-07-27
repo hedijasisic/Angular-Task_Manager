@@ -10,6 +10,7 @@ import {Status} from '../services/status';
 })
 export class StatusBadge {
   @Input() status: string = '';
+  @Input() disabled: boolean = false;
   @Output() statusChange: EventEmitter<string> = new EventEmitter<string>();
 
   constructor(public statusService: Status) {}
@@ -21,6 +22,9 @@ export class StatusBadge {
     return this.statusService.getbadgeClass(this.status);
   }
   changeStatus(newStatus: string) {
+    if(this.disabled) {
+      return;
+    }
     this.status = newStatus;
     this.statusChange.emit(newStatus);
   }
