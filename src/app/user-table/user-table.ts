@@ -21,7 +21,7 @@ export class UserTable implements OnInit {
     this.userService.loadUsers();
   }
   onDeleteUser(userId: string): void {
-    this.userService.deleteUser(userId);
+    this.userIdToDelete = userId;
     this.showConfirmDialog = true;
   }
   onConfirmDelete(): void {
