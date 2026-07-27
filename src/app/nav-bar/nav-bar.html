@@ -18,7 +18,14 @@
 
     <div class="d-flex align-items-center gap-3">
       <span class="text-light">{{ authService.currentUser()?.name }}</span>
-      <button class="btn btn-outline-light btn-sm" (click)="onLogout()">Log out</button>
+      <button class="btn btn-outline-light btn-sm" (click)="onLogoutClick()">Log out</button>
     </div>
   </div>
 </nav>
+
+<app-confirm-dialog
+  [isOpen]="showLogoutConfirm"
+  message="Are you sure you want to log out?"
+  (confirmed)="onConfirmLogout()"
+  (cancelled)="onCancelLogout()"
+></app-confirm-dialog>
