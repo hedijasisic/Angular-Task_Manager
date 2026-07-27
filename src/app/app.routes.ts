@@ -9,6 +9,7 @@ import { TaskTable } from './task-table/task-table';
 import { authGuard } from './guards/auth-guard';
 import { adminGuard } from './guards/admin-guard';
 import { AdminPanel } from './admin-panel/admin-panel';
+import { NotFound } from './not-found/not-found';
 
 export const routes: Routes = [
   {
@@ -60,6 +61,6 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: 'dashboard'
+    component: NotFound
   },
 ];
