@@ -21,7 +21,7 @@ export class TaskTable implements OnInit {
     this.taskService.loadTasks();
   }
   onDeleteTask(taskId: string): void {
-    this.taskService.deleteTask(taskId);
+    this.taskIdToDelete = taskId;
     this.showConfirmDialog = true;
   }
 
