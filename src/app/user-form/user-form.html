@@ -61,8 +61,9 @@
         [class.is-invalid]="passwordModel.invalid && passwordModel.touched"
         [(ngModel)]="password"
         #passwordModel="ngModel"
-        required
+        [required]="!isEditMode"
         minlength="6"
+        [disabled]="isEditMode"
       />
       @if (passwordModel.invalid && passwordModel.touched) {
         <div class="invalid-feedback d-block">
@@ -73,6 +74,9 @@
             <span>Password must be at least 6 characters long.</span>
           }
         </div>
+      }
+      @if(isEditMode) {
+        <small class="form-text text-muted">Can't change password.</small>
       }
     </div>
 
@@ -87,7 +91,7 @@
         #roleModel="ngModel"
         required
       >
-        <option value="" disabled selected>Odaberi rolu</option>
+        <option value="" disabled selected>Choose a role</option>
         @for (option of roleOptions; track option) {
           <option [value]="option">{{ option }}</option>
         }
