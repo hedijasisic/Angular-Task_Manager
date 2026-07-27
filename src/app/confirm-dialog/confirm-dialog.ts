@@ -11,6 +11,7 @@ import { CommonModule } from '@angular/common';
 export class ConfirmDialog {
   @Input() isOpen = false;
   @Input() message = 'Are you sure you want to continue deleting?';
+  @Input() confirmText = 'Delete';
 
   @Output() confirmed = new EventEmitter<void>();
   @Output() cancelled = new EventEmitter<void>();

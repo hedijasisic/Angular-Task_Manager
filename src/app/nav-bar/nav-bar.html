@@ -26,6 +26,7 @@
 <app-confirm-dialog
   [isOpen]="showLogoutConfirm"
   message="Are you sure you want to log out?"
+  confirmText="Yes, log out"
   (confirmed)="onConfirmLogout()"
   (cancelled)="onCancelLogout()"
 ></app-confirm-dialog>
