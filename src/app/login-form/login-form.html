@@ -19,10 +19,10 @@
       @if (emailModel.invalid && emailModel.touched) {
         <div class="invalid-feedback d-block">
           @if (emailModel.errors?.['required']) {
-            <span>Email je obavezno polje.</span>
+            <span>Email is required.</span>
           }
           @if (emailModel.errors?.['email']) {
-            <span>Email nije u ispravnom formatu.</span>
+            <span>Email is not in a valid format.</span>
           }
         </div>
       }
@@ -44,10 +44,10 @@
       @if (passwordModel.invalid && passwordModel.touched) {
         <div class="invalid-feedback d-block">
           @if (passwordModel.errors?.['required']) {
-            <span>Password je obavezno polje.</span>
+            <span>Password is required.</span>
           }
           @if (passwordModel.errors?.['minlength']) {
-            <span>Password mora imati minimalno 6 karaktera.</span>
+            <span>Password must be at least 6 characters long.</span>
           }
         </div>
       }
